@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DentAI — پلتفرم هوشمند تحلیل و تشخیص بیماری‌های دندان</title>
+  <meta name="description" content="DentAI؛ پلتفرم هوشمند تحلیل تصاویر دندان‌پزشکی با مدل YOLO11 آموزش‌دیده روی رادیوگرافی‌های برچسب‌خورده و رابط کاربری فارسی.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; font-src 'self'; connect-src 'self' blob: data: https: http:;">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='13' fill='url(%23g)'/%3E%3Cpath d='M24 12.4c-3.2-3.3-10.3-3.5-13.2 1.6-2.8 4.9-.1 9.3 1.4 13.5 1.4 4.1.8 11.1 3.9 11.1 2.8 0 2.5-6 4.8-8.8 1.7-2.1 4.5-2.1 6.2 0 2.3 2.8 2 8.8 4.8 8.8 3.1 0 2.5-7 3.9-11.1 1.5-4.2 4.2-8.6 1.4-13.5-2.9-5.1-10-4.9-13.2-1.6Z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/base.css?v=20261216-9">
+  <link rel="stylesheet" href="assets/css/components.css?v=20261216-9">
+  <link rel="stylesheet" href="assets/css/views.css?v=20261216-9">
+  <link rel="stylesheet" href="assets/css/report.css?v=20261216-9">
+</head>
+<body>
+  <a class="skip-link" href="#view">پرش به محتوای اصلی</a>
+
+  <div class="app" id="app">
+
+    <!-- ================= Sidebar ================= -->
+    <aside class="sidebar" id="sidebar" aria-label="ناوبری اصلی">
+      <div class="sb-head">
+        <a class="brand" href="#/dashboard" aria-label="DentAI — داشبورد">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="40" height="40">
+              <defs>
+                <linearGradient id="lg-brand" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#06b6d4"/>
+                </linearGradient>
+              </defs>
+              <rect width="48" height="48" rx="13" fill="url(#lg-brand)"/>
+              <rect x="1" y="1" width="46" height="46" rx="12" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1"/>
+              <path d="M24 12.4c-3.2-3.3-10.3-3.5-13.2 1.6-2.8 4.9-.1 9.3 1.4 13.5 1.4 4.1.8 11.1 3.9 11.1 2.8 0 2.5-6 4.8-8.8 1.7-2.1 4.5-2.1 6.2 0 2.3 2.8 2 8.8 4.8 8.8 3.1 0 2.5-7 3.9-11.1 1.5-4.2 4.2-8.6 1.4-13.5-2.9-5.1-10-4.9-13.2-1.6Z" fill="#fff"/>
+              <path d="M15 20.5h5.2l2-3 2.6 5.5 1.8-2.5H34" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>DentAI</strong>
+            <small>پلتفرم هوشمند دندان‌پزشکی</small>
+          </span>
+        </a>
+        <button class="icon-btn sb-close" id="sb-close" type="button" aria-label="بستن منو">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <nav class="sb-nav" id="sb-nav">
+        <div class="sb-section">فضای کاری</div>
+        <a class="nav-item" href="#/dashboard" data-nav="dashboard"><i data-lucide="layout-dashboard"></i><span class="nav-label">داشبورد</span></a>
+        <a class="nav-item" href="#/diagnose" data-nav="diagnose"><i data-lucide="brain-circuit"></i><span class="nav-label">تشخیص هوشمند</span><span class="nav-tag">AI</span></a>
+        <a class="nav-item" href="#/analysis" data-nav="analysis"><i data-lucide="scan-eye"></i><span class="nav-label">تحلیل تصاویر</span></a>
+        <a class="nav-item" href="#/history" data-nav="history"><i data-lucide="history"></i><span class="nav-label">تاریخچه تشخیص‌ها</span></a>
+        <a class="nav-item" href="#/patients" data-nav="patients"><i data-lucide="users"></i><span class="nav-label">بیماران</span></a>
+        <a class="nav-item" href="#/reports" data-nav="reports"><i data-lucide="file-text"></i><span class="nav-label">گزارش‌های پزشکی</span></a>
+
+        <div class="sb-section">سیستم</div>
+        <a class="nav-item" href="#/settings" data-nav="settings"><i data-lucide="settings"></i><span class="nav-label">تنظیمات</span></a>
+        <a class="nav-item" href="#/help" data-nav="help"><i data-lucide="circle-help"></i><span class="nav-label">راهنما</span></a>
+      </nav>
+
+    </aside>
+
+    <div class="sb-overlay" id="sb-overlay" hidden></div>
+
+    <!-- ================= Main ================= -->
+    <div class="main" id="main">
+
+      <header class="topbar" id="topbar">
+        <button class="icon-btn tb-menu" id="btn-menu" type="button" aria-label="باز و بسته کردن منو">
+          <i data-lucide="menu"></i>
+        </button>
+        <button class="icon-btn tb-collapse" id="btn-collapse" type="button" aria-label="جمع کردن نوار کناری" title="جمع/باز کردن نوار کناری">
+          <i data-lucide="panel-right-close"></i>
+        </button>
+
+        <div class="tb-search" id="tb-search">
+          <i data-lucide="search" class="tb-search-icon"></i>
+          <input type="search" id="global-search" class="tb-search-input" placeholder="جستجوی بیمار، شناسه تحلیل یا یافته…" autocomplete="off" aria-label="جستجوی سراسری">
+          <kbd class="tb-kbd">/</kbd>
+          <div class="search-pop" id="search-pop" hidden></div>
+        </div>
+        <button class="icon-btn tb-search-btn" id="btn-search-mobile" type="button" aria-label="جستجو"><i data-lucide="search"></i></button>
+
+        <div class="tb-spacer"></div>
+
+        <div class="tb-date" id="tb-date" title="تاریخ امروز">
+          <i data-lucide="calendar-days"></i><span id="tb-date-text"></span>
+        </div>
+
+        <span class="tb-lang" title="زبان رابط کاربری: فارسی (RTL)">
+          <i data-lucide="globe"></i><span>FA</span>
+        </span>
+
+        <button class="icon-btn tb-theme" id="btn-theme" type="button" aria-label="تغییر پوسته روشن و تیره" title="تغییر پوسته">
+          <i data-lucide="moon" class="ic-dark"></i>
+          <i data-lucide="sun" class="ic-light"></i>
+        </button>
+
+        <div class="tb-dd" id="dd-notif-wrap">
+          <button class="icon-btn" id="btn-notif" type="button" aria-label="اعلان‌ها" aria-haspopup="true" aria-expanded="false">
+            <i data-lucide="bell"></i>
+            <span class="notif-badge" id="notif-badge" hidden></span>
+          </button>
+          <div class="dd-panel notif-panel" id="notif-panel" hidden></div>
+        </div>
+
+        <a class="btn btn-primary tb-cta" href="#/diagnose" id="btn-quick-action">
+          <i data-lucide="sparkles"></i><span class="tb-cta-text">شروع تشخیص جدید</span>
+        </a>
+
+        <div class="tb-dd" id="dd-user-wrap">
+          <button class="avatar-btn" id="btn-user" type="button" aria-label="حساب کاربری" aria-haspopup="true" aria-expanded="false">
+            <span class="avatar" id="tb-avatar">ک</span>
+            <span class="avatar-meta">
+              <strong id="tb-username">کاربر</strong>
+            </span>
+            <i data-lucide="chevron-down" class="avatar-caret"></i>
+          </button>
+          <div class="dd-panel user-panel" id="user-panel" hidden></div>
+        </div>
+      </header>
+
+      <main class="view" id="view" tabindex="-1">
+        <!-- page content rendered by app.js -->
+      </main>
+
+      <footer class="page-footer">
+        <span>خروجی مدل اولیه است و جایگزین معاینه و تشخیص دندان‌پزشک نمی‌شود.</span>
+      </footer>
+    </div>
+  </div>
+
+  <div id="mobile-search" class="mobile-search" hidden>
+    <div class="mobile-search-inner">
+      <div class="tb-search tb-search-open">
+        <i data-lucide="search" class="tb-search-icon"></i>
+        <input type="search" id="global-search-mobile" class="tb-search-input" placeholder="جستجوی بیمار یا تحلیل…" autocomplete="off">
+        <button class="icon-btn btn-sm" id="btn-search-close" type="button" aria-label="بستن جستجو"><i data-lucide="x"></i></button>
+      </div>
+      <div class="search-pop search-pop-mobile" id="search-pop-mobile" hidden></div>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="false"></div>
+  <div id="print-root" class="print-root" aria-hidden="true"></div>
+  <div id="pdf-stage" class="pdf-stage" aria-hidden="true"></div>
+
+  <noscript>
+    <div style="padding:24px;text-align:center;font-family:Tahoma,sans-serif">برای استفاده از DentAI لازم است جاوااسکریپت در مرورگر فعال باشد.</div>
+  </noscript>
+
+  <script defer src="assets/vendor/lucide.min.js"></script>
+  <script defer src="assets/vendor/chart.umd.js"></script>
+  <script defer src="assets/vendor/html2canvas.min.js"></script>
+  <script defer src="assets/vendor/jspdf.umd.min.js"></script>
+
+  <script defer src="assets/js/core/utils.js?v=20261216-9"></script>
+  <script defer src="assets/js/data/catalog.js?v=20261216-9"></script>
+  <script defer src="assets/js/core/store.js?v=20261216-9"></script>
+  <script defer src="assets/js/core/imaging.js?v=20261216-9"></script>
+  <script defer src="assets/vendor/ort.min.js"></script>
+  <script defer src="assets/js/core/browser-api.js?v=pages-1"></script>
+  <script defer src="assets/js/core/analysisModel.js?v=20261216-9"></script>
+  <script defer src="assets/js/ui/components.js?v=20261216-9"></script>
+  <script defer src="assets/js/ui/dentalChart.js?v=20261216-9"></script>
+  <script defer src="assets/js/ui/imageViewer.js?v=20261216-9"></script>
+  <script defer src="assets/js/core/charts.js?v=20261216-9"></script>
+  <script defer src="assets/js/core/report.js?v=20261216-9"></script>
+  <script defer src="assets/js/views/dashboard.js?v=20261216-9"></script>
+  <script defer src="assets/js/views/diagnose.js?v=20261216-9"></script>
+  <script defer src="assets/js/views/analysis.js?v=20261216-9"></script>
+  <script defer src="assets/js/views/history.js?v=20261216-9"></script>
+  <script defer src="assets/js/views/patients.js?v=20261216-9"></script>
+  <script defer src="assets/js/views/reports.js?v=20261216-9"></script>
+  <script defer src="assets/js/views/settings.js?v=20261216-9"></script>
+  <script defer src="assets/js/views/help.js?v=20261216-9"></script>
+  <script defer src="assets/js/app.js?v=20261216-9"></script>
+</body>
+</html>

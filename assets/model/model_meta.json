@@ -1,0 +1,76 @@
+{
+  "name": "DentAI YOLO11n-Pano (experimental)",
+  "family": "YOLO11-nano (Ultralytics)",
+  "version": "1.1.0-experimental",
+  "weights": "dentai-yolo11n.pt",
+  "weightsBytes": 5462170,
+  "trained": true,
+  "trainedAt": "2026-12-17T08:09:24.103046Z",
+  "epochs": 8,
+  "imgsz": 320,
+  "classes": {
+    "0": "caries",
+    "1": "periapical",
+    "2": "bone",
+    "3": "impacted",
+    "4": "periodontal"
+  },
+  "dataset": {
+    "name": "darmasrmz/radiograph_dental",
+    "source": "https://huggingface.co/datasets/darmasrmz/radiograph_dental",
+    "license": "MIT",
+    "modality": "panoramic radiograph",
+    "splits": {
+      "train": 1375,
+      "val": 153,
+      "test": 100
+    },
+    "boxes": {
+      "train": 7485,
+      "val": 930,
+      "test": 415
+    }
+  },
+  "pretrainedOn": "COCO (yolo11n.pt)",
+  "framework": "PyTorch 2.16.0+cpu + Ultralytics 8.4.241",
+  "metrics": {
+    "precision": 0.30745829451307916,
+    "recall": 0.23359231911691763,
+    "mAP50": 0.20500225275236555,
+    "mAP50_95": 0.07726914253434015,
+    "epochs": 8
+  },
+  "perClass": {
+    "caries": {
+      "precision": 0.2732879944228473,
+      "recall": 0.13793103448275862,
+      "mAP50": 0.12390650531697997,
+      "mAP50_95": 0.03780487551639179
+    },
+    "periapical": {
+      "precision": 0.20628382131090162,
+      "recall": 0.18,
+      "mAP50": 0.1354481659937394,
+      "mAP50_95": 0.04394949276259343
+    },
+    "bone": {
+      "precision": 0.1253112088381867,
+      "recall": 0.07216494845360824,
+      "mAP50": 0.039920447463644246,
+      "mAP50_95": 0.008884831403535623
+    },
+    "impacted": {
+      "precision": 0.6109537646702801,
+      "recall": 0.6909090909090909,
+      "mAP50": 0.6034170316485873,
+      "mAP50_95": 0.26377408076738057
+    },
+    "periodontal": {
+      "precision": 0.32145468332317995,
+      "recall": 0.08695652173913043,
+      "mAP50": 0.12231911333887696,
+      "mAP50_95": 0.031932432221799395
+    }
+  },
+  "note": "Experimental checkpoint; 8 additional epochs after prior fine-tuning. Validation metrics from same validation set; precision lower than previous model, bone recall lower. No clinical validation."
+}
